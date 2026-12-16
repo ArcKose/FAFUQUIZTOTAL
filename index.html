@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self'; connect-src https://*.api.tcloudbasegateway.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAFU做题区之王</title>
+<meta name="description" content="FAFU做题区之王：生物化学、习概、毛概、大学物理C在线刷题，错题本、学习统计与模拟考试，支持导出 PDF。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="assets/logo.png" alt="FAFU做题区之王"></div>
+      <div class="brand-text">
+        <strong>FAFU做题区之王</strong>
+        <span>福建农林大学 · 课程刷题</span>
+      </div>
+    </div>
+
+    <div class="side-label">科目选择</div>
+    <div class="subjects" id="subjects"></div>
+
+    <div class="progress-card" id="progressCard"></div>
+
+    <div class="side-label side-label-row">
+      <span>章节练习</span>
+      <button class="link-btn" data-act="clear-filter">全部</button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+
+    <div class="side-foot">
+      <button class="foot-btn" data-act="open-settings"><span class="ico" data-ico="settings"></span>设置</button>
+      <span class="foot-tip">进度自动保存在本机</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" data-act="toggle-menu" aria-label="菜单"><span class="ico" data-ico="menu"></span></button>
+      <div class="crumb" id="crumb"></div>
+      <div class="search">
+        <span class="ico" data-ico="search"></span>
+        <input id="search" type="search" placeholder="搜索题目、选项或考点…" autocomplete="off">
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn feedback-btn" data-act="open-feedback" title="反馈想加的科目" aria-label="反馈想加的科目"><span class="ico" data-ico="chat"></span><span class="btn-txt">加科目</span></button>
+        <button class="pill-btn" id="btnWrong" data-act="view-wrong"><span class="ico" data-ico="wrong"></span><span class="btn-txt">错题本</span></button>
+        <button class="pill-btn" id="btnStats" data-act="view-stats"><span class="ico" data-ico="stats"></span><span class="btn-txt">学习统计</span></button>
+        <button class="primary-btn" data-act="view-exam"><span class="ico" data-ico="exam"></span><span class="btn-txt">模拟考试</span></button>
+        <button class="icon-btn" data-act="toggle-theme" title="切换深浅色"><span class="ico" id="themeIco" data-ico="moon"></span></button>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" data-act="toggle-menu"></div>
+<aside class="credit" id="credit" aria-label="作者与反馈">
+  <button class="credit-close" data-act="credit-hide" title="收起" aria-label="收起">×</button>
+  <b>FAFU做题区之王</b>
+  <p>本网站由 ArcKose 制作，全网同名。改进建议和想加入的功能请在项目 Issue 中反馈。</p>
+  <p class="credit-free">本网站免费，禁止出售</p>
+</aside>
+<button class="credit-mini" id="creditMini" data-act="credit-show" hidden title="作者与反馈" aria-label="作者与反馈">©</button>
+<aside class="subject-note" id="biochemNote" hidden aria-label="生物化学题目说明">
+  <button class="note-close" data-act="note-hide" title="收起" aria-label="收起">×</button>
+  <div class="subject-note-title"><span class="ico" data-ico="info"></span>生物化学 · 题目说明</div>
+  <p>单元题目来自学长学姐分享，FAFU 老师题目来自老师发布。</p>
+  <p><b>速通建议：</b>追求更高针对性和快速提分，<b>只做「FAFU 老师发布练习题」</b>即可；单元题目建议作为额外补充。</p>
+</aside>
+<button class="note-mini" id="noteMini" data-act="note-show" hidden><span class="ico" data-ico="info"></span>生物化学题目说明</button>
+<aside class="subject-note" id="physicsNote" hidden aria-label="大学物理C题目说明">
+  <button class="note-close" data-act="note-hide" title="收起" aria-label="收起">×</button>
+  <div class="subject-note-title"><span class="ico" data-ico="info"></span>大学物理C · 题目说明</div>
+  <p>题目来源于学习通老师发布作业。</p>
+  <p>本板块为 <b>31 道计算题</b>，按章节整理，参考答案直接展开；计算过程建议先自己写一遍再对照。</p>
+</aside>
+<button class="note-mini" id="physicsNoteMini" data-act="note-show" hidden><span class="ico" data-ico="info"></span>大学物理C题目说明</button>
+<div class="print-area" id="printArea"></div>
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

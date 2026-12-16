@@ -1,0 +1,19 @@
+# local and generated
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.tmp
+
+# keep private/local config out of the repo
+.env
+.env.*
+private/
+.private/
+deploy-tencentcloud/
+
+# editor
+.vscode/
+.idea/
